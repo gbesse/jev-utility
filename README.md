@@ -43,3 +43,12 @@ Run `python -m compileall -q src tests`, `python -m unittest discover -s tests`,
 [DecisionPacks](https://github.com/gbesse/decisionpacks), [Autonomy Meter](https://github.com/gbesse/autonomy-meter), and [jev-screen](https://github.com/gbesse/jev-screen) can consume cost-aware gates and escalation bands.
 
 Independent project; not affiliated with TypeSafe AI. [API documentation](https://docs.typesafe.ai/api) · [Jev 1.13 model notes](https://docs.typesafe.ai/model-jaggedness/jev-1.13/)
+
+
+## Mise à jour / Update / Actualización
+
+Le calcul du seuil normalise les coûts avant addition afin de conserver les ratios aux grandes valeurs finies.
+
+Normalize finite costs before computing the decision threshold.
+
+Normalizar costes finitos antes de calcular el umbral de decisión.
