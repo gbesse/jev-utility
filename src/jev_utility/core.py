@@ -3,8 +3,17 @@ from __future__ import annotations
 import html,json,math,random
 
 def optimal_threshold(cost_fp:float,cost_fn:float)->float:
-    if cost_fp<0 or cost_fn<0 or cost_fp+cost_fn<=0:raise ValueError("Costs must be non-negative and not both zero")
-    return cost_fp/(cost_fp+cost_fn)
+    error = "Coûts invalides / Invalid costs / Costes no válidos"
+    if any(type(n) not in (int,float) or not math.isfinite(n) or n<0 for n in (cost_fp,cost_fn)):
+        raise ValueError(error)
+    scale = max(cost_fp,cost_fn)
+    if not scale:
+        raise ValueError(error)
+    total = cost_fp + cost_fn
+    if math.isfinite(total):
+        return cost_fp / total
+    scaled_fp, scaled_fn = cost_fp/scale, cost_fn/scale
+    return scaled_fp/(scaled_fp+scaled_fn)
 def abstention_band(cost_fp,cost_fn,cost_human,human_accuracy,steps=10000):
     if not 0<=human_accuracy<=1:raise ValueError("human_accuracy must be in [0,1]")
     worth=[]
